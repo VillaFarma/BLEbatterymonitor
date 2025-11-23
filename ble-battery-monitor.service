@@ -1,0 +1,44 @@
+[Unit]
+Description=BLE Battery Monitor - Continuous scanning for BLE battery devices
+Documentation=file:///opt/ble-battery-monitor/README.md
+After=network-online.target bluetooth.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/ble-battery-monitor
+
+# Adjust path as needed
+ExecStart=/usr/bin/python3 /opt/ble-battery-monitor/ble_battery_monitor.py \
+    --interface hci0 \
+    --interval 30 \
+    --timeout 10 \
+    --max-devices 50
+
+# Restart on failure
+Restart=on-failure
+RestartSec=10
+
+# Graceful shutdown
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ble-battery-monitor
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ble-battery-monitor
+
+# Resource limits (adjust as needed)
+MemoryLimit=256M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target

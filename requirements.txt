@@ -1,0 +1,5 @@
+# BLE Battery Monitor Requirements
+# Python 3.8+
+
+# Core dependencies
+bleak>=0.20.0  # Async BLE library for Linux/Windows/macOS
